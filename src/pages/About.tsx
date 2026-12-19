@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { HeartHandshake, Microscope, Leaf, GraduationCap, Award } from 'lucide-react';
 import { PageHero, SectionHeading } from '@/components/ui';
 import { Reveal } from '@/components/Reveal';
+import { CountUp } from '@/components/CountUp';
 import { team, gallery } from '@/data/clinic';
 
 const values = [
@@ -76,8 +77,8 @@ export default function About() {
             </Reveal>
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { value: '15+', label: 'Years serving Islamabad', tone: 'primary' },
-                { value: '8', label: 'Specialists & dentists on staff', tone: 'accent' },
+                { end: 15, suffix: '+', label: 'Years serving Islamabad', tone: 'primary' },
+                { end: 8, suffix: '', label: 'Specialists & dentists on staff', tone: 'accent' },
               ].map((s, i) => (
                 <Reveal key={s.label} delay={i * 120} style="scale">
                   <div
@@ -90,7 +91,7 @@ export default function About() {
                         s.tone === 'primary' ? 'text-primary-700' : 'text-accent-700'
                       }`}
                     >
-                      {s.value}
+                      <CountUp end={s.end} suffix={s.suffix} duration={1400} />
                     </p>
                     <p className={`text-sm ${s.tone === 'primary' ? 'text-primary-800' : 'text-accent-800'}`}>
                       {s.label}

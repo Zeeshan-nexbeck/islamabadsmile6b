@@ -14,16 +14,17 @@ import {
 } from 'lucide-react';
 import { SectionHeading, Feature } from '@/components/ui';
 import { Reveal } from '@/components/Reveal';
+import { CountUp } from '@/components/CountUp';
 import { clinic, services, testimonials } from '@/data/clinic';
 
 const heroImage =
   'https://images.pexels.com/photos/6812463/pexels-photo-6812463.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
 
 const stats = [
-  { icon: Users, value: '12,000+', label: 'Happy patients' },
-  { icon: Stethoscope, value: '15+', label: 'Years of experience' },
-  { icon: Award, value: '25+', label: 'Specialised treatments' },
-  { icon: Star, value: '4.9/5', label: 'Patient rating' },
+  { icon: Users, end: 12000, suffix: '+', decimals: 0, duration: 1800, label: 'Happy patients' },
+  { icon: Stethoscope, end: 15, suffix: '+', decimals: 0, duration: 1400, label: 'Years of experience' },
+  { icon: Award, end: 25, suffix: '+', decimals: 0, duration: 1400, label: 'Specialised treatments' },
+  { icon: Star, end: 4.9, suffix: '/5', decimals: 1, duration: 1500, label: 'Patient rating' },
 ];
 
 const features = [
@@ -96,9 +97,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-float">
-          <ArrowRight className="h-6 w-6 rotate-90 text-white/60" />
-        </div>
       </section>
 
       {/* Stats */}
@@ -109,7 +107,9 @@ export default function Home() {
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                 <s.icon className="h-6 w-6" />
               </span>
-              <p className="mt-3 font-heading text-3xl font-bold text-neutral-900">{s.value}</p>
+              <p className="mt-3 font-heading text-3xl font-bold text-neutral-900">
+                <CountUp end={s.end} suffix={s.suffix} decimals={s.decimals} duration={s.duration} />
+              </p>
               <p className="mt-1 text-sm text-neutral-500">{s.label}</p>
             </Reveal>
           ))}
@@ -168,7 +168,9 @@ export default function Home() {
                 className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
               />
               <div className="absolute -bottom-6 -right-2 animate-float rounded-2xl bg-primary-600 p-5 text-white shadow-xl sm:right-6">
-                <p className="font-heading text-3xl font-bold">98%</p>
+                <p className="font-heading text-3xl font-bold">
+                  <CountUp end={98} suffix="%" duration={1600} />
+                </p>
                 <p className="text-sm text-primary-100">of patients recommend us to family & friends</p>
               </div>
             </Reveal>
@@ -194,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-neutral-50 py-20 sm:py-24">
+      <section className="overflow-hidden bg-neutral-50 py-20 sm:py-24">
         <div className="container-app">
           <Reveal>
             <SectionHeading
@@ -203,24 +205,50 @@ export default function Home() {
               description="Real feedback from the people who matter most — our patients."
             />
           </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.slice(0, 3).map((t, i) => (
-              <Reveal key={t.name} delay={i * 110}>
-                <figure className="flex h-full flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-neutral-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <Quote className="h-7 w-7 text-primary-300" />
-                  <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-neutral-700">{t.text}</blockquote>
-                  <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-4">
-                    <div>
-                      <p className="text-sm font-bold text-neutral-900">{t.name}</p>
-                      <p className="text-xs text-neutral-500">{t.area}</p>
+        </div>
+        <div className="reviews-marquee mt-12">
+          <div className="reviews-track py-2">
+            {[0, 1].map((dupIndex) =>
+              testimonials.map((t, i) => (
+                <div
+                  key={`${dupIndex}-${t.name}-${i}`}
+                  aria-hidden={dupIndex === 1}
+                  className="w-[310px] shrink-0 pr-5 sm:w-[360px] sm:pr-6 lg:w-[400px]"
+                >
+                  <figure className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-7">
+                    <div className="flex items-center justify-between gap-3">
+                      <Quote className="h-7 w-7 text-primary-300" />
+                      <span className="flex gap-0.5" aria-label="5 out of 5 stars">
+                        {[...Array(5)].map((_, sIdx) => (
+                          <Star key={sIdx} className="h-3.5 w-3.5 fill-warning-500 text-warning-500" />
+                        ))}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700">
-                      {t.treatment}
-                    </span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+                    <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-neutral-700">
+                      {t.text}
+                    </blockquote>
+                    <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 pt-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={t.avatar}
+                          alt={t.name}
+                          loading="eager"
+                          referrerPolicy="no-referrer"
+                          className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-primary-100 sm:h-12 sm:w-12"
+                        />
+                        <div>
+                          <p className="text-sm font-bold text-neutral-900">{t.name}</p>
+                          <p className="text-xs text-neutral-500">{t.area}</p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700">
+                        {t.treatment}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </section>

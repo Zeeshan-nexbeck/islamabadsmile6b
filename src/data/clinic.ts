@@ -1,3 +1,10 @@
+import avatarFarah from '@/assets/images/avatar_farah_1797662080439.jpg';
+import avatarUsman from '@/assets/images/avatar_usman_1797662080885.jpg';
+import avatarAyeshaZain from '@/assets/images/avatar_ayesha_zain_1797662080053.jpg';
+import avatarKamran from '@/assets/images/avatar_kamran_1797662083124.jpg';
+import avatarMaria from '@/assets/images/avatar_maria_1797662082868.jpg';
+import avatarTanveer from '@/assets/images/avatar_tanveer_1797662082285.jpg';
+
 export const clinic = {
   name: 'Islamabad Smile Dental Clinic',
   shortName: 'Islamabad Smile',
@@ -120,36 +127,42 @@ export const testimonials = [
   {
     name: 'Farah Siddiqui',
     area: 'F-7, Islamabad',
+    avatar: avatarFarah,
     text: 'I had avoided dentists for years out of fear. The team here explained everything, worked gently, and my root canal was completely painless. I finally smile in photos again.',
     treatment: 'Root canal & crown',
   },
   {
     name: 'Usman Raza',
     area: 'Bahria Town',
+    avatar: avatarUsman,
     text: 'Got my clear aligners done here. The digital plan showed me the final result before I even started, and eight months later my teeth look exactly like that plan.',
     treatment: 'Clear aligners',
   },
   {
     name: 'Ayesha & Zain',
     area: 'DHA Phase 2',
+    avatar: avatarAyeshaZain,
     text: 'Both my kids actually look forward to their dental visits. Dr. Bilal is wonderful with children — patient, funny, and never rushes them.',
     treatment: 'Pediatric care',
   },
   {
     name: 'Kamran Sheikh',
     area: 'G-11, Islamabad',
+    avatar: avatarKamran,
     text: 'Cracked a molar on a Sunday and was in severe pain. They saw me the same evening, and the extraction was quick and comfortable. Very professional setup.',
     treatment: 'Emergency care',
   },
   {
     name: 'Maria Anwar',
     area: 'E-11, Islamabad',
+    avatar: avatarMaria,
     text: 'Professional whitening before my wedding and the results were fantastic — bright but completely natural. The staff even followed up the next week to check on me.',
     treatment: 'Teeth whitening',
   },
   {
     name: 'Tanveer Alam',
     area: 'Gulberg Greens',
+    avatar: avatarTanveer,
     text: 'Two implants placed with zero drama. Clean clinic, modern equipment, transparent pricing — the final cost was exactly what they quoted at the start.',
     treatment: 'Dental implants',
   },

@@ -75,4 +75,37 @@
       transform: scale(1);
     }
   }
+  .reviews-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+  .reviews-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeLtr 42s linear infinite;
+    will-change: transform;
+  }
+  .reviews-marquee:hover .reviews-track,
+  .reviews-marquee:focus-within .reviews-track {
+    animation-play-state: paused;
+  }
+  @keyframes marqueeLtr {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0%, 0, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reviews-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .reviews-track {
+      animation: none;
+    }
+  }
 }
