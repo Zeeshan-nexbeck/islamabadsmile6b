@@ -37,7 +37,7 @@ export default function Contact() {
       <section className="bg-white py-20 sm:py-24">
         <div className="container-app grid gap-12 lg:grid-cols-5">
           {/* Info panel */}
-          <div className="space-y-4 lg:col-span-2">
+          <div className="order-2 space-y-4 lg:order-1 lg:col-span-2">
             <Reveal style="left">
               <div className="rounded-2xl border border-neutral-100 bg-neutral-50 p-6">
                 <h2 className="text-xl font-bold">Clinic information</h2>
@@ -116,7 +116,7 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <div className="lg:col-span-3">
+          <div className="order-1 lg:order-2 lg:col-span-3">
             <Reveal style="up">
               <div className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-lg sm:p-10">
               {submitted ? (

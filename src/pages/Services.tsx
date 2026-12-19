@@ -37,7 +37,7 @@ export default function Services() {
                 id={s.id}
                 className={`grid items-center gap-10 lg:grid-cols-2 ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}
               >
-                <Reveal style={i % 2 === 1 ? 'right' : 'left'} className="relative">
+                <Reveal style={i % 2 === 1 ? 'right' : 'left'} className="relative hidden lg:block">
                   <img
                     src={s.image}
                     alt={s.title}
@@ -53,6 +53,17 @@ export default function Services() {
                   <h2 className="mt-3 text-3xl font-bold">{s.title}</h2>
                   <p className="mt-1 text-sm font-semibold text-primary-600">{s.tagline}</p>
                   <p className="mt-4 text-base leading-relaxed text-neutral-600">{s.description}</p>
+                  <div className="relative mt-6 lg:hidden">
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
+                    />
+                    <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-1.5 text-sm font-bold text-primary-700 shadow-sm backdrop-blur">
+                      {s.price}
+                    </span>
+                  </div>
                   <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                     {s.points.map((p) => (
                       <li key={p} className="flex items-center gap-2.5 text-sm font-medium text-neutral-800">
