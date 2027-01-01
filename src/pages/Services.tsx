@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Check, CalendarCheck, Phone, BadgeCheck } from 'lucide-react';
 import { PageHero, SectionHeading } from '@/components/ui';
@@ -12,18 +12,8 @@ const steps = [
   { step: '04', title: 'Treatment & aftercare', text: 'Gentle treatment followed by follow-up calls and home-care guidance.' },
 ];
 
-const shortLabels: Record<string, string> = {
-  general: 'Checkups',
-  cosmetic: 'Cosmetic',
-  orthodontics: 'Aligners',
-  implants: 'Implants',
-  kids: 'Pediatric',
-  emergency: 'Emergency',
-};
-
 export default function Services() {
   const { hash } = useLocation();
-  const [activeId, setActiveId] = useState(services[0].id);
 
   useEffect(() => {
     if (!hash) return;
@@ -32,35 +22,9 @@ export default function Services() {
     if (target) {
       setTimeout(() => {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setActiveId(id);
       }, 80);
     }
   }, [hash]);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-120px 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
-    services.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  const jumpTo = (id: string) => {
-    setActiveId(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   return (
     <>
@@ -69,34 +33,6 @@ export default function Services() {
         subtitle="Complete dental care under one roof — preventive, restorative, cosmetic, and emergency treatments delivered by specialists."
         image="https://images.pexels.com/photos/6502543/pexels-photo-6502543.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
       />
-
-      {/* Sticky jump-to-treatment bar */}
-      <nav
-        aria-label="Jump to treatment"
-        className="sticky top-16 z-30 border-b border-neutral-100 bg-white/95 backdrop-blur-md sm:top-20"
-      >
-        <div className="container-app">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto py-3">
-            {services.map((s) => {
-              const isActive = activeId === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => jumpTo(s.id)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 sm:px-4 sm:py-2 sm:text-sm ${
-                    isActive
-                      ? 'bg-primary-600 text-white shadow-sm'
-                      : 'bg-neutral-100 text-neutral-700 hover:bg-primary-50 hover:text-primary-700'
-                  }`}
-                >
-                  {shortLabels[s.id] ?? s.title}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
 
       <section className="bg-white py-14 sm:py-24">
         <div className="container-app">
@@ -113,7 +49,7 @@ export default function Services() {
               <article
                 key={s.id}
                 id={s.id}
-                className={`scroll-mt-32 grid items-center gap-8 sm:scroll-mt-36 sm:gap-10 lg:grid-cols-2 ${
+                className={`scroll-mt-20 grid items-center gap-8 sm:scroll-mt-24 sm:gap-10 lg:grid-cols-2 ${
                   i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
                 }`}
               >
