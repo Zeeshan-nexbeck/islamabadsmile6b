@@ -6,7 +6,7 @@ import { Reveal } from '@/components/Reveal';
 import { clinic, services } from '@/data/clinic';
 
 const inputClass =
-  'w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200';
+  'w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 sm:text-sm';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -34,8 +34,8 @@ export default function Contact() {
         image="https://images.pexels.com/photos/6627353/pexels-photo-6627353.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
       />
 
-      <section className="bg-white py-20 sm:py-24">
-        <div className="container-app grid gap-12 lg:grid-cols-5">
+      <section className="bg-white py-12 sm:py-24">
+        <div className="container-app grid gap-8 sm:gap-12 lg:grid-cols-5">
           {/* Info panel */}
           <div className="order-2 space-y-4 lg:order-1 lg:col-span-2">
             <Reveal style="left">
@@ -79,7 +79,14 @@ export default function Contact() {
                     </span>
                     <div>
                       <p className="font-semibold text-neutral-900">WhatsApp</p>
-                      <p className="mt-0.5 text-neutral-600">{clinic.whatsapp}</p>
+                      <a
+                        href={`https://wa.me/${clinic.whatsapp.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-0.5 block text-neutral-600 hover:text-primary-700"
+                      >
+                        {clinic.whatsapp}
+                      </a>
                     </div>
                   </li>
                 </ul>
@@ -116,9 +123,9 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <div className="order-1 lg:order-2 lg:col-span-3">
+          <div id="booking-form" className="order-1 scroll-mt-24 lg:order-2 lg:col-span-3">
             <Reveal style="up">
-              <div className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-lg sm:p-10">
+              <div className="rounded-2xl border border-neutral-100 bg-white p-5 shadow-lg sm:rounded-3xl sm:p-10">
               {submitted ? (
                 <div className="flex flex-col items-center py-12 text-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-success-100 text-success-600">
@@ -144,19 +151,43 @@ export default function Contact() {
                       <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-neutral-800">
                         Full name <span className="text-error-500">*</span>
                       </label>
-                      <input id="name" name="name" type="text" required placeholder="Ahmed Raza" className={inputClass} />
+                      <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        placeholder="Ahmed Raza"
+                        className={inputClass}
+                      />
                     </div>
                     <div>
                       <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-neutral-800">
                         Phone number <span className="text-error-500">*</span>
                       </label>
-                      <input id="phone" name="phone" type="tel" required placeholder="0300 1234567" className={inputClass} />
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        placeholder="0300 1234567"
+                        className={inputClass}
+                      />
                     </div>
                     <div>
                       <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-neutral-800">
                         Email <span className="font-normal text-neutral-400">(optional)</span>
                       </label>
-                      <input id="email" name="email" type="email" placeholder="you@example.com" className={inputClass} />
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        className={inputClass}
+                      />
                     </div>
                     <div>
                       <label htmlFor="service" className="mb-1.5 block text-sm font-semibold text-neutral-800">

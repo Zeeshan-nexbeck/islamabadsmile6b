@@ -14,8 +14,10 @@ export function SectionHeading({
   return (
     <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       <span className="section-label">{label}</span>
-      <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{title}</h2>
-      {description && <p className="mt-4 text-base leading-relaxed text-neutral-600">{description}</p>}
+      <h2 className="mt-2.5 text-2xl font-bold sm:mt-3 sm:text-4xl">{title}</h2>
+      {description && (
+        <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base">{description}</p>
+      )}
     </div>
   );
 }
@@ -38,10 +40,10 @@ export function PageHero({
         loading="eager"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/70 to-neutral-950/40" />
-      <div className="container-app relative py-24 pt-32 sm:py-28 sm:pt-40">
+      <div className="container-app relative py-14 pt-24 sm:py-28 sm:pt-40">
         <div className="max-w-2xl">
-          <h1 className="animate-fade-up text-4xl font-bold text-white sm:text-5xl">{title}</h1>
-          <p className="animate-fade-up-delay-1 mt-4 text-base leading-relaxed text-neutral-200 sm:text-lg">
+          <h1 className="animate-fade-up text-3xl font-bold text-white sm:text-5xl">{title}</h1>
+          <p className="animate-fade-up-delay-1 mt-3 text-sm leading-relaxed text-neutral-200 sm:mt-4 sm:text-lg">
             {subtitle}
           </p>
         </div>
